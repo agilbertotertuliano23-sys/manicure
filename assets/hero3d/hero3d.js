@@ -30,11 +30,11 @@ import { criarControle, fundoPara, textoPara } from './cor-controle.js';
 
 import { ARTE_ASP } from './arte-unha.js';
 
-import { criarEditor } from './unhas-editor.js';
+import { criarEditor } from './unhas-editor.js?v=2';
 
 import { criarUnhasModelo } from './unhas-modelo.js';
 
-import { criarServicos, paramsAcabamento } from './unhas-servicos.js';
+import { criarServicos, paramsAcabamento } from './unhas-servicos.js?v=2';
 
 import { criarFotoUnha } from './foto-unha.js';
 

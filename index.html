@@ -51,9 +51,9 @@
 
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/utils/BufferGeometryUtils.js" crossorigin>
 
-<link rel="modulepreload" href="assets/hero3d/hero3d.js?v=46">
+<link rel="modulepreload" href="assets/hero3d/hero3d.js?v=47">
 
-<link rel="stylesheet" href="assets/hero3d/hero3d.css?v=36">
+<link rel="stylesheet" href="assets/hero3d/hero3d.css?v=37">
 
 <style>
 
@@ -576,116 +576,37 @@
 
       <div class="h3d__servicos" data-servicos></div>
 
-      <p class="h3d__rotulo">Unha</p>
+      <!-- decoração: escolher a unha e de onde vem a arte (biblioteca, foto ou IA) -->
+      <div class="h3d__deco">
 
-      <div class="h3d__unhas" role="radiogroup" aria-label="Qual unha personalizar" data-unhas></div>
+        <p class="h3d__rotulo">Decoração <span class="h3d__alvo" data-alvo>· todas as unhas</span></p>
 
-      <p class="h3d__dica">Toque numa unha na mão para chegar perto e editar só ela.</p>
+        <div class="h3d__unhas" role="radiogroup" aria-label="Qual unha decorar" data-unhas></div>
 
-      <!-- 1 · Destaque de salão: 10 Modelos Modulares -->
-      <button class="h3d__foto-abrir h3d__galeria-abrir" type="button" data-modelos-abrir aria-haspopup="dialog">
-        <svg class="h3d__galeria-icone" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-          <circle cx="8.5" cy="8.5" r="1.5"/>
-          <polyline points="21 15 16 10 5 21"/>
-        </svg>
-        <div class="h3d__galeria-texto">
-          <div class="h3d__galeria-topo">
-            <strong>Biblioteca de modelos</strong>
-            <span class="h3d__tag-destaque" data-modelos-total>16 modelos</span>
-          </div>
-          <span>Francesinhas, degradês e decorações que se adaptam à cor.</span>
-        </div>
-      </button>
+        <div class="h3d__deco-acoes">
 
-      <!-- 2 · Envio de fotos (Copiar de foto + Modelo IA) -->
-      <div class="h3d__bloco-fotos">
-        <button class="h3d__btn-foto-mini" type="button" data-foto-abrir>
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-            <rect x="3" y="3" width="18" height="18" rx="2"/>
-            <circle cx="8.5" cy="8.5" r="1.5"/>
-            <polyline points="21 15 16 10 5 21"/>
-          </svg>
-          <div class="h3d__btn-foto-txt">
-            <strong>Copiar de foto</strong>
-            <span>Envie foto da unha</span>
-          </div>
-        </button>
+          <button class="h3d__deco-btn h3d__deco-btn--lib" type="button" data-modelos-abrir aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <strong>Modelos</strong><small data-modelos-total>16 modelos</small>
+          </button>
 
-        <button class="h3d__btn-foto-mini h3d__ia-abrir" type="button" data-ia-abrir>
-          <svg class="h3d__ia-icone-mini" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 8.5a2 2 0 0 1 2-2h1.6l1.3-1.8h4.2l1.3 1.8H15a2 2 0 0 1 2 2V16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-            <circle cx="10" cy="12.2" r="2.7"/>
-            <path d="M19.5 2.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>
-          </svg>
-          <div class="h3d__btn-foto-txt">
-            <strong data-ia-texto>Modelo IA</strong>
-            <span>5 unhas do cliente</span>
-          </div>
-        </button>
-      </div>
+          <button class="h3d__deco-btn" type="button" data-foto-abrir>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <strong>Copiar foto</strong><small>toque na unha</small>
+          </button>
 
-      <p class="h3d__rotulo">Decoração <span class="h3d__alvo" data-alvo>· todas as unhas</span></p>
-
-      <div class="h3d__seg" role="radiogroup" aria-label="Acabamento">
-
-        <button type="button" role="radio" data-acab="cor">Só cor</button>
-
-        <button type="button" role="radio" data-acab="detalhe">Detalhe</button>
-
-        <button type="button" role="radio" data-acab="desenho">Desenho</button>
-
-      </div>
-
-      <div class="h3d__ref" data-ref hidden>
-
-        <p class="h3d__rotulo">Modelos prontos</p>
-
-        <div class="h3d__modelos" data-modelos></div>
-
-        <p class="h3d__rotulo">Ou envie sua referência</p>
-
-        <div class="h3d__envio">
-
-          <label class="h3d__upload">
-
-            <input type="file" accept="image/*" data-arquivo>
-
-            <span>Enviar imagem</span>
-
-          </label>
-
-          <button class="h3d__link" type="button" data-exemplo>usar um exemplo</button>
-
-          <div class="h3d__previa" data-previa hidden></div>
-
-        </div>
-
-        <div class="h3d__ajustes" data-ajustes>
-
-          <label class="h3d__faixa h3d__faixa--simples"><span>Tamanho</span><input type="range" min="30" max="220" value="100" data-tamanho></label>
-
-          <label class="h3d__faixa h3d__faixa--simples"><span>↔ Lado</span><input type="range" min="-60" max="60" value="0" data-dx></label>
-
-          <label class="h3d__faixa h3d__faixa--simples"><span>↕ Altura</span><input type="range" min="-60" max="60" value="0" data-dy></label>
-
-          <label class="h3d__faixa h3d__faixa--simples"><span>⟳ Girar</span><input type="range" min="-180" max="180" value="0" data-rot></label>
-
-          <label class="h3d__check"><input type="checkbox" data-semfundo> Tirar o fundo da imagem</label>
-
-          <p class="h3d__dica">Com uma unha escolhida, arraste sobre ela para posicionar a arte.</p>
+          <button class="h3d__deco-btn" type="button" data-ia-abrir>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5a2 2 0 0 1 2-2h1.6l1.3-1.8h4.2l1.3 1.8H15a2 2 0 0 1 2 2V16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="10" cy="12.2" r="2.7"/><path d="M19.5 2.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg>
+            <strong data-ia-texto>Modelo IA</strong><small>as 5 unhas</small>
+          </button>
 
         </div>
 
         <div class="h3d__mini">
-
-          <button class="h3d__link" type="button" data-copiar>copiar para todas as unhas</button>
-
-          <button class="h3d__link" type="button" data-limpar>limpar</button>
-
+          <button class="h3d__link" type="button" data-limpar>tirar decoração</button>
         </div>
 
-        <p class="h3d__aviso" data-aviso aria-live="polite"></p>
+        <p class="h3d__dica">Toque numa unha da mão para decorar só ela.</p>
 
       </div>
 
@@ -1228,7 +1149,7 @@
 
 
 
-<script type="module" src="assets/hero3d/hero3d.js?v=46"></script>
+<script type="module" src="assets/hero3d/hero3d.js?v=47"></script>
 
 </body>
 

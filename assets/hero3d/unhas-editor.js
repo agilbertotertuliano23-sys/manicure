@@ -1,12 +1,12 @@
 /* Editor de arte por unha (etapa 2 da hero).
-   Cada unha guarda o próprio estado: acabamento, imagem, tamanho, posição e giro.
-   As 5 artes são desenhadas lado a lado num atlas (5 × 384 × 640) que vira uma única
-   textura; o shader da mão lê a faixa da unha certa.
+   A arte chega pronta de fora (Biblioteca de modelos, Copiar de foto ou Modelo IA) por aplicarFoto;
+   o cartão só escolhe a unha (Todas ou uma) e tira a decoração. Arrastar na unha escolhida move a arte.
+   As 5 artes ficam lado a lado num atlas (5 × ARTE_LARG × ARTE_ALT) que vira uma única textura;
+   o shader da mão lê a faixa da unha certa.
    criarEditor(cartao, { aoMudar(atlas, ativos[5]), aoSelecionar(indice | -1) })
-   devolve { atlas, selecionar(i), posicionar(dx, dy), get sel } */
-import { ARTE_LARG, ARTE_ALT, lerArquivo, montarArte, exemplo } from './arte-unha.js';
+   devolve { atlas, selecionar(i), aplicarFoto(canvas, i), posicionar(dx, dy), sel, resumo(), temArte(i) } */
+import { ARTE_LARG, ARTE_ALT, montarArte } from './arte-unha.js';
 import { UNHAS } from './unhas.js';
-import { MODELOS, imagemDoModelo, miniaturaDoModelo } from './arte-modelos.js';
 
 const ROTULOS = ['Polegar', 'Indicador', 'Médio', 'Anelar', 'Mínimo'];
 const novo = () => ({ acab: 'cor', fonte: null, tamanho: 1, dx: 0, dy: 0, rot: 0, semFundo: false });
@@ -24,29 +24,11 @@ export function criarEditor(cartao, { aoMudar, aoSelecionar }) {
   });
 
   const estados = UNHAS.map(novo);
-  const modelo = novo(); // o que aparece nos controles quando "Todas" está escolhido
-  let sel = -1;          // -1 = todas as unhas
+  let sel = -1; // -1 = todas as unhas
 
-  /* ---------- elementos ---------- */
   const listaUnhas = $('[data-unhas]');
   const alvoEl = $('[data-alvo]');
-  const refBox = $('[data-ref]');
-  const ajustes = $('[data-ajustes]');
-  const inArquivo = $('[data-arquivo]');
-  const avisoEl = $('[data-aviso]');
-  const previa = $('[data-previa]');
-  const telaPrevia = document.createElement('canvas');
-  telaPrevia.width = ARTE_LARG; telaPrevia.height = ARTE_ALT;
-  previa.appendChild(telaPrevia);
-  const segAcab = [...cartao.querySelectorAll('[data-acab]')];
-  const faixas = {
-    tamanho: $('[data-tamanho]'),
-    dx: $('[data-dx]'),
-    dy: $('[data-dy]'),
-    rot: $('[data-rot]')
-  };
-  const inSemFundo = $('[data-semfundo]');
-  const btnCopiar = $('[data-copiar]');
+  const btnLimpar = $('[data-limpar]');
 
   const botoesUnha = [-1, ...UNHAS.map((_, i) => i)].map((i) => {
     const b = document.createElement('button');
@@ -59,20 +41,18 @@ export function criarEditor(cartao, { aoMudar, aoSelecionar }) {
     return b;
   });
 
-  const atual = () => (sel < 0 ? modelo : estados[sel]);
   const alvos = () => (sel < 0 ? estados.map((_, i) => i) : [sel]);
+  const temArte = (i) => estados[i].acab !== 'cor' && !!estados[i].fonte;
 
   /* ---------- desenho ---------- */
-  let avisoFundo = '';
   function desenhar(i) {
     const e = estados[i];
-    const temArte = e.acab !== 'cor' && e.fonte;
-    const r = montarArte(slots[i], temArte ? e.fonte : null, {
+    const arte = temArte(i);
+    montarArte(slots[i], arte ? e.fonte : null, {
       modo: e.acab, tamanho: e.tamanho, semFundo: e.semFundo, dx: e.dx, dy: e.dy, rot: e.rot
     });
-    if (temArte && e.semFundo && !r.fundoRemovido) avisoFundo = 'O fundo dessa imagem tem muitas cores, então ele foi mantido.';
     ga.clearRect(i * ARTE_LARG, 0, ARTE_LARG, ARTE_ALT);
-    if (temArte) ga.drawImage(slots[i], i * ARTE_LARG, 0);
+    if (arte) ga.drawImage(slots[i], i * ARTE_LARG, 0);
   }
 
   let pendente = new Set(), agendado = 0;
@@ -81,125 +61,36 @@ export function criarEditor(cartao, { aoMudar, aoSelecionar }) {
     if (agendado) return;
     agendado = requestAnimationFrame(() => {
       agendado = 0;
-      avisoFundo = '';
       pendente.forEach(desenhar);
       pendente = new Set();
       /* 0 = sem arte, 1 = arte desenhada/modelo, 2 = arte vinda de foto (foto-unha.js marca o canvas com data-foto) */
-      aoMudar(atlas, estados.map((e) => (e.acab !== 'cor' && e.fonte ? (e.fonte.dataset && e.fonte.dataset.foto ? 2 : 1) : 0)));
+      aoMudar(atlas, estados.map((e, i) => (temArte(i) ? (e.fonte.dataset && e.fonte.dataset.foto ? 2 : 1) : 0)));
       mostrar();
     });
   }
 
-  /* ---------- controles ---------- */
   function mostrar() {
-    const e = atual();
     botoesUnha.forEach((b) => {
       const i = +b.dataset.i;
       b.setAttribute('aria-checked', String(i === sel));
-      b.classList.toggle('tem-arte', i >= 0 && estados[i].acab !== 'cor' && !!estados[i].fonte);
+      b.classList.toggle('tem-arte', i >= 0 && temArte(i));
     });
     alvoEl.textContent = sel < 0 ? '· todas as unhas' : '· ' + ROTULOS[sel].toLowerCase();
-    segAcab.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.acab === e.acab)));
-    refBox.hidden = e.acab === 'cor';
-    ajustes.classList.toggle('desligado', !e.fonte);
-    faixas.tamanho.value = Math.round(e.tamanho * 100);
-    faixas.dx.value = Math.round(e.dx * 100);
-    faixas.dy.value = Math.round(e.dy * 100);
-    faixas.rot.value = Math.round(e.rot);
-    inSemFundo.checked = e.semFundo;
-    btnCopiar.hidden = sel < 0;
-    previa.hidden = !e.fonte;
-    const gp = telaPrevia.getContext('2d');
-    gp.clearRect(0, 0, ARTE_LARG, ARTE_ALT);
-    const fonteSlot = slots[sel < 0 ? 0 : sel];
-    if (e.fonte) gp.drawImage(fonteSlot, 0, 0);
-    avisoEl.textContent = avisoFundo;
+    btnLimpar.hidden = !alvos().some(temArte);
   }
 
-  function mudar(campos) {
-    Object.assign(atual(), campos);
-    if (sel < 0) estados.forEach((e) => Object.assign(e, campos));
-    redesenhar(alvos());
-  }
-
-  segAcab.forEach((b) => b.addEventListener('click', () => {
-    const acab = b.dataset.acab;
-    if (acab === 'detalhe') mudar({ acab, tamanho: 0.7, semFundo: true, dx: 0, dy: 0, rot: 0 });
-    else if (acab === 'desenho') mudar({ acab, tamanho: 1, semFundo: false, dx: 0, dy: 0, rot: 0 });
-    else mudar({ acab });
-  }));
-  faixas.tamanho.addEventListener('input', () => mudar({ tamanho: faixas.tamanho.value / 100 }));
-  faixas.dx.addEventListener('input', () => mudar({ dx: faixas.dx.value / 100 }));
-  faixas.dy.addEventListener('input', () => mudar({ dy: faixas.dy.value / 100 }));
-  faixas.rot.addEventListener('input', () => mudar({ rot: +faixas.rot.value }));
-  inSemFundo.addEventListener('change', () => mudar({ semFundo: inSemFundo.checked }));
-
-  let leitura = 0;
-  async function usarArquivo(arq) {
-    const pedido = ++leitura, destino = sel, quais = alvos();
-    try {
-      const fonte = await lerArquivo(arq);
-      if (pedido !== leitura) return;
-      quais.forEach(i => Object.assign(estados[i], { fonte }));
-      if (destino < 0) modelo.fonte = fonte;
-      redesenhar(quais);
-    }
-    catch (err) { avisoEl.textContent = err.message; }
-  }
-  inArquivo.addEventListener('change', () => { if (inArquivo.files[0]) usarArquivo(inArquivo.files[0]); inArquivo.value = ''; });
-  cartao.addEventListener('dragover', (e) => { e.preventDefault(); cartao.classList.add('soltando'); });
-  cartao.addEventListener('dragleave', () => cartao.classList.remove('soltando'));
-  cartao.addEventListener('drop', (e) => {
-    e.preventDefault();
-    cartao.classList.remove('soltando');
-    const arq = e.dataTransfer.files && e.dataTransfer.files[0];
-    if (arq) usarArquivo(arq);
-  });
-  $('[data-exemplo]').addEventListener('click', () => mudar({ fonte: exemplo() }));
-
-  /* modelos prontos (arte-modelos.js): vetor com fundo transparente, cobre a unha inteira */
-  const gradeModelos = $('[data-modelos]');
-  MODELOS.forEach((m) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'h3d__modelo';
-    b.title = m.nome;
-    b.setAttribute('aria-label', 'Modelo ' + m.nome);
-    const mini = document.createElement('img');
-    mini.src = miniaturaDoModelo(m);
-    mini.alt = '';
-    b.appendChild(mini);
-    b.addEventListener('click', async () => {
-      try {
-        const fonte = await imagemDoModelo(m);
-        if (fonte.dataset) fonte.dataset.nome = m.nome;
-        mudar({ acab: 'desenho', fonte, tamanho: 1, semFundo: false, dx: 0, dy: 0, rot: 0 });
-      } catch (err) { avisoEl.textContent = err.message; }
-    });
-    gradeModelos.appendChild(b);
-  });
-
-  btnCopiar.addEventListener('click', () => {
-    if (sel < 0) return;
-    const base = { ...estados[sel] };
-    estados.forEach((e) => Object.assign(e, base));
-    Object.assign(modelo, base);
-    redesenhar(estados.map((_, i) => i));
-  });
-  $('[data-limpar]').addEventListener('click', () => {
-    if (sel < 0) { estados.forEach((e) => Object.assign(e, novo())); Object.assign(modelo, novo()); }
-    else Object.assign(estados[sel], novo());
+  btnLimpar.addEventListener('click', () => {
+    alvos().forEach((i) => Object.assign(estados[i], novo()));
     redesenhar(alvos());
   });
 
-  /* arte vinda de uma foto (foto-unha.js): textura pronta 384 x 640 que cobre a unha inteira.
+  /* arte pronta (biblioteca, foto ou IA): textura que cobre a unha inteira.
      indice -1 = todas as unhas; 0..4 = só aquela unha */
   function aplicarFoto(canvas, indice) {
     if (!Number.isInteger(indice) || indice < -1 || indice >= estados.length) return;
     const campos = { acab: 'desenho', fonte: canvas, tamanho: 1, semFundo: false, dx: 0, dy: 0, rot: 0 };
     const quais = indice < 0 ? estados.map((_, i) => i) : [indice];
     quais.forEach((i) => Object.assign(estados[i], campos));
-    Object.assign(modelo, campos); // o controle "todas as unhas" também passa a mostrar Desenho (senão ficava em "Só cor")
     redesenhar(quais);
   }
 
@@ -214,7 +105,8 @@ export function criarEditor(cartao, { aoMudar, aoSelecionar }) {
   function posicionar(dx, dy) {
     if (sel < 0) return;
     const lim = (v) => Math.max(-0.7, Math.min(0.7, v));
-    mudar({ dx: lim(dx), dy: lim(dy) });
+    Object.assign(estados[sel], { dx: lim(dx), dy: lim(dy) });
+    redesenhar([sel]);
   }
 
   mostrar();
@@ -229,11 +121,11 @@ export function criarEditor(cartao, { aoMudar, aoSelecionar }) {
       return estados.map((e, i) => ({
         unha: ROTULOS[i],
         acab: e.acab,
-        arte: e.acab !== 'cor' && e.fonte
+        arte: temArte(i)
           ? ((e.fonte.dataset && e.fonte.dataset.nome) || (e.fonte.dataset && e.fonte.dataset.foto ? 'copiada de foto' : 'imagem enviada'))
           : ''
       }));
     },
-    temArte(i) { return estados[i].acab !== 'cor' && !!estados[i].fonte; }
+    temArte
   };
 }

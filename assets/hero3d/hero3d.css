@@ -1069,3 +1069,28 @@
 .h3d__agenda-acoes .h3d__btn:disabled{opacity:.6;cursor:progress}
 .h3d__agenda-aviso{min-height:1.2em;margin:0;font-size:.8rem;line-height:1.35}
 body.h3d-agenda-aberta{overflow:hidden}
+
+
+/* ---------- cartão da etapa 2 simplificado (30/11): serviço em linhas + decoração em 3 botões ---------- */
+.h3d__arte [hidden]{display:none!important}
+.h3d__servicos .h3d__opcoes{margin:-.35rem 0 .35rem}
+.h3d__servicos .h3d__servico-info{margin:0 0 .8rem;font-size:10.5px;opacity:.8}
+.h3d__formatos{display:flex;gap:.25rem;margin-bottom:.8rem}
+.h3d__formato{flex:1 1 0;min-width:0;padding:.35rem .05rem .3rem}
+.h3d__formato svg{height:26px}
+.h3d__formato span{font-size:8px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.h3d__deco{margin-top:.2rem;padding-top:.85rem;border-top:1px solid color-mix(in srgb,var(--tinta) 22%,transparent)}
+.h3d__deco .h3d__unhas{margin-bottom:.6rem}
+.h3d__deco-acoes{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin-bottom:.35rem}
+.h3d__deco-acoes .h3d__ia-status{grid-column:1/-1;margin:0}
+.h3d__deco-btn{display:flex;flex-direction:column;align-items:center;gap:.22rem;min-width:0;padding:.7rem .3rem .6rem;border-radius:14px;border:1px solid color-mix(in srgb,var(--tinta) 38%,transparent);background:color-mix(in srgb,var(--tinta) 7%,transparent);color:var(--tinta);font-family:var(--sans);text-align:center;cursor:pointer;transition:background-color .2s,border-color .2s,transform .2s}
+.h3d__deco-btn:hover{background:color-mix(in srgb,var(--tinta) 16%,transparent);border-color:var(--tinta);transform:translateY(-1px)}
+.h3d__deco-btn:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
+.h3d__deco-btn:disabled{opacity:.5;cursor:progress;transform:none}
+.h3d__deco-btn strong{font-size:11px;font-weight:700;letter-spacing:.02em;line-height:1.15}
+.h3d__deco-btn small{font-size:9px;opacity:.75;line-height:1.2}
+.h3d__deco-btn--lib{background:var(--tinta);color:var(--fundo);border-color:var(--tinta)}
+.h3d__deco-btn--lib:hover{background:color-mix(in srgb,var(--tinta) 88%,var(--fundo))}
+.h3d__deco .h3d__mini{margin:.15rem 0 .1rem}
+.h3d__deco .h3d__dica{margin:.25rem 0 0}
+@media (max-width:760px){.h3d__deco-btn{min-height:64px}}

@@ -58,6 +58,7 @@ function icone(formato) {
 
 export function criarServicos(container, { aoMudar }) {
   const estado = { servico: 'natural', formato: 'oval', comprimento: 'natural', acabamento: 'brilho' };
+  const ultimoDoGrupo = { natural: 'natural', alongamento: 'fibra' }; // volta ao último serviço usado em cada tipo
 
   container.innerHTML = '';
   const el = (tag, cls, html) => {
@@ -66,91 +67,76 @@ export function criarServicos(container, { aoMudar }) {
     if (html !== undefined) n.innerHTML = html;
     return n;
   };
-  const rotulo = (t) => container.appendChild(el('p', 'h3d__rotulo', t));
+  /* rótulo com o valor escolhido ao lado: "Formato · Oval" */
+  const rotulo = (t) => {
+    const p = container.appendChild(el('p', 'h3d__rotulo', t + ' '));
+    return p.appendChild(el('span', 'h3d__alvo'));
+  };
+  const grupoRadio = (cls, nome) => {
+    const g = container.appendChild(el('div', cls));
+    g.setAttribute('role', 'radiogroup');
+    g.setAttribute('aria-label', nome);
+    return g;
+  };
+  const botao = (pai, cls, html, aoClicar) => {
+    const b = pai.appendChild(el('button', cls, html));
+    b.type = 'button';
+    b.setAttribute('role', 'radio');
+    b.addEventListener('click', aoClicar);
+    return b;
+  };
 
-  /* serviços */
-  rotulo('Serviço');
+  /* serviço: primeiro o tipo (na unha natural ou alongamento), depois só os serviços daquele tipo */
+  const valServico = rotulo('Serviço');
+  const segTipo = grupoRadio('h3d__seg h3d__seg--peq', 'Tipo de unha');
+  const botoesTipo = new Map();
+  GRUPOS.forEach((g) => botoesTipo.set(g.id, botao(segTipo, '', g.nome,
+    () => { if (grupoDe(estado.servico) !== g.id) { estado.servico = ultimoDoGrupo[g.id]; atualizar(); } })));
+  const listaServ = grupoRadio('h3d__opcoes', 'Serviço');
   const botoesServico = new Map();
-  GRUPOS.forEach((g) => {
-    container.appendChild(el('p', 'h3d__grupo', g.nome));
-    const lista = container.appendChild(el('div', 'h3d__opcoes'));
-    lista.setAttribute('role', 'radiogroup');
-    lista.setAttribute('aria-label', g.nome);
-    SERVICOS.filter((s) => s.grupo === g.id).forEach((s) => {
-      const b = el('button', 'h3d__opc', s.nome);
-      b.type = 'button';
-      b.setAttribute('role', 'radio');
-      b.addEventListener('click', () => escolherServico(s.id));
-      lista.appendChild(b);
-      botoesServico.set(s.id, b);
-    });
+  SERVICOS.forEach((s) => {
+    const b = botao(listaServ, 'h3d__opc', s.nome.replace('Esmaltação em gel', 'Gel'), () => { estado.servico = s.id; atualizar(); });
+    b.title = s.desc;
+    botoesServico.set(s.id, b);
   });
   const info = container.appendChild(el('p', 'h3d__servico-info'));
   info.setAttribute('aria-live', 'polite');
 
-  /* formato */
-  rotulo('Formato');
-  const gradeFormatos = container.appendChild(el('div', 'h3d__formatos'));
-  gradeFormatos.setAttribute('role', 'radiogroup');
-  gradeFormatos.setAttribute('aria-label', 'Formato da unha');
+  /* formato: só os que dá para fazer com o serviço e o comprimento escolhidos */
+  const valFormato = rotulo('Formato');
+  const gradeFormatos = grupoRadio('h3d__formatos', 'Formato da unha');
   const botoesFormato = new Map();
   FORMATOS.forEach((f) => {
-    const b = el('button', 'h3d__formato', icone(f.id) + `<span>${f.nome}</span>`);
-    b.type = 'button';
-    b.setAttribute('role', 'radio');
+    const b = botao(gradeFormatos, 'h3d__formato', icone(f.id) + `<span>${f.nome}</span>`, () => { estado.formato = f.id; atualizar(); });
     b.title = f.desc;
-    b.addEventListener('click', () => { estado.formato = f.id; atualizar(); });
-    gradeFormatos.appendChild(b);
     botoesFormato.set(f.id, b);
   });
-  const infoFormato = container.appendChild(el('p', 'h3d__servico-info'));
 
-  /* comprimento */
-  rotulo('Comprimento');
-  const segComp = container.appendChild(el('div', 'h3d__seg h3d__seg--peq'));
-  segComp.setAttribute('role', 'radiogroup');
-  segComp.setAttribute('aria-label', 'Comprimento');
+  /* comprimento: os 3 do tipo de unha */
+  const valComp = rotulo('Comprimento');
+  const segComp = grupoRadio('h3d__seg h3d__seg--peq', 'Comprimento');
   const botoesComp = new Map();
   COMPRIMENTOS.forEach((c) => {
-    const b = el('button', '', c.nome);
-    b.type = 'button';
-    b.setAttribute('role', 'radio');
-    b.addEventListener('click', () => { estado.comprimento = c.id; atualizar(); });
-    segComp.appendChild(b);
+    const b = botao(segComp, '', c.nome, () => { estado.comprimento = c.id; atualizar(); });
+    b.title = c.desc;
     botoesComp.set(c.id, b);
   });
-  const infoComp = container.appendChild(el('p', 'h3d__servico-info'));
 
   /* acabamento do esmalte */
-  rotulo('Acabamento do esmalte');
-  const segAcab = container.appendChild(el('div', 'h3d__seg h3d__seg--peq'));
-  segAcab.setAttribute('role', 'radiogroup');
-  segAcab.setAttribute('aria-label', 'Acabamento do esmalte');
+  rotulo('Acabamento');
+  const segAcab = grupoRadio('h3d__seg h3d__seg--peq', 'Acabamento do esmalte');
   const botoesAcab = new Map();
-  ACABAMENTOS.forEach((a) => {
-    const b = el('button', '', a.nome);
-    b.type = 'button';
-    b.setAttribute('role', 'radio');
-    b.addEventListener('click', () => { estado.acabamento = a.id; atualizar(); });
-    segAcab.appendChild(b);
-    botoesAcab.set(a.id, b);
-  });
-
-  container.appendChild(el('p', 'h3d__dica',
-    'Prazos e valores variam com o tipo de unha e a profissional: confirme na hora de agendar.'));
-
-  function escolherServico(id) {
-    estado.servico = id;
-    atualizar();
-  }
+  ACABAMENTOS.forEach((a) => botoesAcab.set(a.id, botao(segAcab, '', a.nome, () => { estado.acabamento = a.id; atualizar(); })));
 
   /* aplica as regras e redesenha os botões; notifica só se algo mudou */
   /* regras entre as categorias:
        serviço → que comprimentos existem (unha natural: rente/natural/curta; alongamento: curta/média/longa);
        serviço + comprimento → que formatos dá para lixar (bailarina e stiletto só em alongamento;
-       amendoada não cabe numa unha rente). Se a escolha atual sai das regras, cai na opção mais próxima. */
+       amendoada não cabe numa unha rente). Se a escolha atual sai das regras, cai na opção mais próxima.
+     O que a regra não deixa escolher fica escondido (não só apagado): menos botões na tela. */
   function atualizar(inicial) {
     const grupo = grupoDe(estado.servico);
+    ultimoDoGrupo[grupo] = estado.servico;
     const compAtual = COMPRIMENTOS.find((c) => c.id === estado.comprimento);
     if (!compAtual || !comprimentoLivre(compAtual, grupo)) {
       estado.comprimento = grupo === 'alongamento' ? 'media' : 'natural';
@@ -162,28 +148,28 @@ export function criarServicos(container, { aoMudar }) {
       estado.formato = fmt.id;
     }
 
-    botoesServico.forEach((b, id) => b.setAttribute('aria-checked', String(id === estado.servico)));
+    botoesTipo.forEach((b, id) => b.setAttribute('aria-checked', String(id === grupo)));
+    botoesServico.forEach((b, id) => {
+      b.setAttribute('aria-checked', String(id === estado.servico));
+      b.hidden = grupoDe(id) !== grupo;
+    });
     botoesFormato.forEach((b, id) => {
-      const f = FORMATOS.find((x) => x.id === id);
-      const motivo = bloqueioFormato(f, grupo, k);
       b.setAttribute('aria-checked', String(id === estado.formato));
-      b.disabled = !!motivo;
-      b.title = motivo ? `${f.nome}: ${motivo}` : f.desc;
+      b.hidden = !!bloqueioFormato(FORMATOS.find((x) => x.id === id), grupo, k);
     });
     botoesComp.forEach((b, id) => {
-      const c = COMPRIMENTOS.find((x) => x.id === id);
-      const livre = comprimentoLivre(c, grupo);
       b.setAttribute('aria-checked', String(id === estado.comprimento));
-      b.disabled = !livre;
-      b.title = livre ? c.desc : `${c.nome}: ${grupo === 'alongamento' ? 'na unha natural' : 'só com alongamento'}`;
+      b.hidden = !comprimentoLivre(COMPRIMENTOS.find((x) => x.id === id), grupo);
     });
     botoesAcab.forEach((b, id) => b.setAttribute('aria-checked', String(id === estado.acabamento)));
 
     const s = SERVICOS.find((x) => x.id === estado.servico);
-    info.innerHTML = `<strong>${s.nome}.</strong> ${s.desc} <span>Na unha: ${s.muda}. Dura ${s.dura}.</span>`;
-    infoFormato.innerHTML = fmt ? `<strong>${fmt.nome}.</strong> ${fmt.desc}` : '';
     const c = COMPRIMENTOS.find((x) => x.id === estado.comprimento);
-    infoComp.innerHTML = `<strong>${c.nome}:</strong> ${c.desc}.`;
+    valServico.textContent = '· ' + s.nome.toLowerCase();
+    valFormato.textContent = '· ' + fmt.nome.toLowerCase();
+    valComp.textContent = '· ' + c.desc;
+    info.textContent = `Dura ${s.dura} · confirme ao agendar.`;
+    info.title = s.desc;
     if (!inicial) aoMudar({ ...estado });
   }
   atualizar(true);
