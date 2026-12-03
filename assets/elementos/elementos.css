@@ -91,3 +91,25 @@
   .ap__item .ap__v,.ap__item .ap__leg > *{transform:none !important;filter:none !important;clip-path:none !important;opacity:0;transition:opacity .25s linear !important}
   .ap__item.on .ap__v,.ap__item.on .ap__leg > *{opacity:1}
 }
+
+/* ===== letras (letras.js): acendem na rolagem e fazem onda com o mouse ===== */
+.lt-p{display:inline-block;white-space:nowrap}
+.lt,.lh{display:inline-block}
+.lt-rola .lt{
+  opacity:calc(.12 + .88 * var(--a,0));
+  transform:translateY(calc((1 - var(--a,0)) * .24em));
+  transition:opacity .3s linear,transform .5s cubic-bezier(.2,.8,.2,1);
+}
+.lh{
+  transform:translateY(calc(var(--h,0) * -.17em)) scale(calc(1 + var(--h,0) * .06));
+  color:color-mix(in srgb,var(--vinho) calc(var(--h,0) * 100%),currentColor);
+  transition:transform .4s cubic-bezier(.2,.8,.2,1),color .4s ease;
+}
+/* títulos da seção de vídeos: cascata quando o item entra */
+.ap__leg h3 .lt{opacity:0;transform:translateY(.55em) rotate(5deg);transition:opacity .2s ease,transform .3s ease}
+.ap__palco .ap__item.on .ap__leg h3 .lt{opacity:1;transform:none;
+  transition:opacity .5s ease calc(.22s + var(--i) * 30ms),transform .9s cubic-bezier(.16,.84,.24,1) calc(.22s + var(--i) * 30ms)}
+@media (prefers-reduced-motion:reduce){
+  .lt-rola .lt,.ap__leg h3 .lt,.ap__palco .ap__item.on .ap__leg h3 .lt{opacity:1;transform:none;transition:none}
+  .lh{transform:none}
+}

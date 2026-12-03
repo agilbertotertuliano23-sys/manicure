@@ -351,6 +351,10 @@
 
   .rv.in{opacity:1;transform:none}
 
+  /* seções abaixo da dobra: o navegador só monta quando chegam perto (auto lembra a altura real) */
+
+  .explore,.esperar,.faixa,.duplo,.metade,.news,.rodape{content-visibility:auto;contain-intrinsic-size:auto 720px}
+
   @media (max-width:1100px){
 
     .menu,.acoes .btn{display:none}
@@ -689,7 +693,7 @@
       <div class="ap__palco">
         <article class="ap__item" data-intro="zoom" aria-hidden="true">
           <div class="ap__v">
-            <video data-src="assets/videos/unha-girando.mp4?v=2" poster="assets/elementos/poster-unha-girando.jpg" style="--escala:1.14;--dy:1%" loop muted playsinline preload="none" aria-label="Unha rosada com acabamento espelhado girando"></video>
+            <video data-src="assets/videos/unha-girando.mp4?v=3" poster="assets/elementos/poster-unha-girando.webp" style="--escala:1.14;--dy:1%" loop muted playsinline preload="none" aria-label="Unha rosada com acabamento espelhado girando"></video>
           </div>
           <div class="ap__leg">
             <span class="ap__eyebrow">Preparo &amp; Brilho</span>
@@ -700,7 +704,7 @@
         </article>
         <article class="ap__item inv" data-intro="cortina" aria-hidden="true">
           <div class="ap__v">
-            <video data-src="assets/videos/esmalte-derramando.mp4?v=2" poster="assets/elementos/poster-esmalte-derramando.jpg" style="--escala:1.03;--dy:-2%" loop muted playsinline preload="none" aria-label="Frasco derramando esmalte rosado fluido"></video>
+            <video data-src="assets/videos/esmalte-derramando.mp4?v=3" poster="assets/elementos/poster-esmalte-derramando.webp" style="--escala:1.03;--dy:-2%" loop muted playsinline preload="none" aria-label="Frasco derramando esmalte rosado fluido"></video>
           </div>
           <div class="ap__leg">
             <span class="ap__eyebrow">Cor &amp; Textura</span>
@@ -711,7 +715,7 @@
         </article>
         <article class="ap__item" data-intro="circulo" aria-hidden="true">
           <div class="ap__v">
-            <video data-src="assets/videos/esmalte-taca.mp4?v=2" poster="assets/elementos/poster-esmalte-taca.jpg" style="--escala:1.05;--dx:-2%;--dy:1%" loop muted playsinline preload="none" aria-label="Esmalte rosado sendo servido em uma taça de cristal"></video>
+            <video data-src="assets/videos/esmalte-taca.mp4?v=3" poster="assets/elementos/poster-esmalte-taca.webp" style="--escala:1.05;--dx:-2%;--dy:1%" loop muted playsinline preload="none" aria-label="Esmalte rosado sendo servido em uma taça de cristal"></video>
           </div>
           <div class="ap__leg">
             <span class="ap__eyebrow">Experiência</span>
@@ -722,7 +726,7 @@
         </article>
         <article class="ap__item inv" data-intro="giro" aria-hidden="true">
           <div class="ap__v">
-            <video data-src="assets/videos/esmalte-espiral.mp4?v=2" poster="assets/elementos/poster-esmalte-espiral.jpg" style="--escala:1.0" loop muted playsinline preload="none" aria-label="Frasco de esmalte envolvido por uma espiral rosada"></video>
+            <video data-src="assets/videos/esmalte-espiral.mp4?v=3" poster="assets/elementos/poster-esmalte-espiral.webp" style="--escala:1.0" loop muted playsinline preload="none" aria-label="Frasco de esmalte envolvido por uma espiral rosada"></video>
           </div>
           <div class="ap__leg">
             <span class="ap__eyebrow">Alongamento</span>
@@ -747,7 +751,7 @@
 
       <a class="cartao tem-hover rv" href="#agendar">
 
-        <div class="cartao__img"><img src="assets/otimizado/ng-04-galeria-francesinha.webp" alt="Francesinha em vinho sobre unhas nude" loading="lazy"><img class="h" src="assets/otimizado/ng-04-galeria-francesinha-hover.webp" alt="" loading="lazy"></div>
+        <div class="cartao__img"><img src="assets/otimizado/ng-04-galeria-francesinha.webp" alt="Francesinha em vinho sobre unhas nude" loading="lazy" decoding="async"><img class="h" src="assets/otimizado/ng-04-galeria-francesinha-hover.webp" alt="" loading="lazy" decoding="async"></div>
 
         <h3>Francesinha</h3><p>Clássica e delicada</p>
 
@@ -755,7 +759,7 @@
 
       <a class="cartao rv" href="#agendar">
 
-        <div class="cartao__img"><img src="assets/otimizado/ng-05-galeria-nude.webp" alt="Nude perolado em unhas longas" loading="lazy"></div>
+        <div class="cartao__img"><img src="assets/otimizado/ng-05-galeria-nude.webp" alt="Nude perolado em unhas longas" loading="lazy" decoding="async"></div>
 
         <h3>Nude perolado</h3><p>Leve e luminoso</p>
 
@@ -763,7 +767,7 @@
 
       <a class="cartao tem-hover rv" href="#agendar">
 
-        <div class="cartao__img"><img src="assets/otimizado/ng-06-galeria-vinho.webp" alt="Esmaltação em vinho brilhante" loading="lazy"><img class="h" src="assets/otimizado/ng-06-galeria-vinho-hover.webp" alt="" loading="lazy"></div>
+        <div class="cartao__img"><img src="assets/otimizado/ng-06-galeria-vinho.webp" alt="Esmaltação em vinho brilhante" loading="lazy" decoding="async"><img class="h" src="assets/otimizado/ng-06-galeria-vinho-hover.webp" alt="" loading="lazy" decoding="async"></div>
 
         <h3>Vinho</h3><p>Intenso e elegante</p>
 
@@ -771,7 +775,7 @@
 
       <a class="cartao tem-hover rv" href="#agendar">
 
-        <div class="cartao__img"><img src="assets/otimizado/ng-07-galeria-nail-art.webp" alt="Detalhe de nail art" loading="lazy"><img class="h" src="assets/otimizado/ng-07-galeria-nail-art-hover.webp" alt="" loading="lazy"></div>
+        <div class="cartao__img"><img src="assets/otimizado/ng-07-galeria-nail-art.webp" alt="Detalhe de nail art" loading="lazy" decoding="async"><img class="h" src="assets/otimizado/ng-07-galeria-nail-art-hover.webp" alt="" loading="lazy" decoding="async"></div>
 
         <h3>Nail art</h3><p>Detalhes desenhados com você</p>
 
@@ -789,7 +793,7 @@
 
     <div class="slide slide--escuro on">
 
-      <img src="assets/otimizado/ng-01-hero-desktop.webp" alt="Mãos com unhas nude e francesinha em vinho apoiadas sobre uma peça off-white" loading="lazy">
+      <img src="assets/otimizado/ng-01-hero-desktop.webp" alt="Mãos com unhas nude e francesinha em vinho apoiadas sobre uma peça off-white" loading="lazy" decoding="async">
 
       <div class="slide__txt">
 
@@ -805,7 +809,7 @@
 
     <div class="slide slide--claro">
 
-      <img src="assets/otimizado/ng-09-banner-agendamento.webp" alt="Mão com unhas em vinho sobre um tecido de cetim vinho" loading="lazy">
+      <img src="assets/otimizado/ng-09-banner-agendamento.webp" alt="Mão com unhas em vinho sobre um tecido de cetim vinho" loading="lazy" decoding="async">
 
       <div class="slide__txt">
 
@@ -873,7 +877,7 @@
 
     <article class="bloco rv">
 
-      <img src="assets/otimizado/ng-03-destaque-editorial.webp" alt="Mão com unhas em vinho sobre um tecido de cetim" loading="lazy">
+      <img src="assets/otimizado/ng-03-destaque-editorial.webp" alt="Mão com unhas em vinho sobre um tecido de cetim" loading="lazy" decoding="async">
 
       <div class="bloco__txt">
 
@@ -891,7 +895,7 @@
 
     <article class="bloco rv">
 
-      <img src="assets/otimizado/ng-08-experiencia-manicure.webp" alt="Profissional de luvas desenhando um detalhe em vinho na unha" loading="lazy">
+      <img src="assets/otimizado/ng-08-experiencia-manicure.webp" alt="Profissional de luvas desenhando um detalhe em vinho na unha" loading="lazy" decoding="async">
 
       <div class="bloco__txt">
 
@@ -923,7 +927,7 @@
 
     </div>
 
-    <div class="metade__img rv"><img src="assets/otimizado/ng-02-hero-mobile.webp" alt="Mão com unhas em vinho sobre cetim, em close" loading="lazy"></div>
+    <div class="metade__img rv"><img src="assets/otimizado/ng-02-hero-mobile.webp" alt="Mão com unhas em vinho sobre cetim, em close" loading="lazy" decoding="async"></div>
 
   </section>
 
@@ -941,7 +945,7 @@
 
     </div>
 
-    <div class="metade__img rv"><img src="assets/otimizado/ng-07-galeria-nail-art-hover.webp" alt="Detalhe de nail art em close" loading="lazy"></div>
+    <div class="metade__img rv"><img src="assets/otimizado/ng-07-galeria-nail-art-hover.webp" alt="Detalhe de nail art em close" loading="lazy" decoding="async"></div>
 
   </section>
 
@@ -1101,6 +1105,7 @@
 <script type="module" src="assets/hero3d/hero3d.js?v=47"></script>
 
 <script src="assets/elementos/elementos.js" defer></script>
+<script src="assets/elementos/letras.js" defer></script>
 </body>
 
 </html>
