@@ -189,34 +189,6 @@
 
   .pausa .ic-play{display:none}.pausa.parado .ic-play{display:block}.pausa.parado .ic-pause{display:none}
 
-  /* ===== 4 cards de elementos (vídeos em fundo branco) ===== */
-
-  .elementos{padding:clamp(3.8rem,7vw,6.2rem) var(--lado) clamp(1rem,3vw,2rem);background:#fff}
-
-  .elementos__topo{text-align:center;max-width:38rem;margin:0 auto clamp(2.2rem,4.5vw,3.6rem)}
-
-  .elementos__topo .caps{color:var(--vinho);display:block;margin-bottom:.6rem}
-
-  .elementos__sub{margin-top:.7rem;font-style:italic;font-size:1.18rem;color:#5a5a5a}
-
-  .elementos__grade{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1rem,1.6vw,1.6rem)}
-
-  .elem-card{background:#fff;border:1px solid var(--linha);padding:1.35rem 1.35rem 1.6rem;display:flex;flex-direction:column;text-align:center;transition:border-color .3s ease,box-shadow .3s ease,transform .3s ease}
-
-  .elem-card:hover{border-color:#cbbab2;box-shadow:0 16px 36px rgba(74,14,27,.06);transform:translateY(-3px)}
-
-  .elem-card__topo{display:flex;justify-content:center;align-items:center;text-align:center;font-family:var(--sans);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#767676;padding-bottom:.75rem;border-bottom:1px solid #f2eeea}
-
-  .elem-card__midia{position:relative;aspect-ratio:1/1;width:100%;background:#fff;overflow:hidden;margin:.4rem 0 .8rem;display:grid;place-items:center}
-
-  .elem-card__midia video{width:100%;height:100%;object-fit:contain;background:#fff;display:block;mix-blend-mode:multiply;transform: translate(var(--dx,0%), var(--dy,0%)) scale(var(--escala,1));transition:transform .6s cubic-bezier(.2,.7,.2,1);pointer-events:none}
-
-  .elem-card:hover .elem-card__midia video{transform:translate(var(--dx,0%), var(--dy,0%)) scale(calc(var(--escala,1) * 1.04))}
-
-  .elem-card h3{margin-top:.3rem;font-style:italic;font-weight:400;font-size:1.6rem;line-height:1.15;color:#2b2b2b}
-
-  .elem-card p{margin-top:.55rem;font-family:var(--sans);font-size:12px;line-height:1.55;color:#5a5a5a}
-
   /* ===== explore ===== */
 
   .titulo{text-align:center;font-weight:400;font-size:clamp(2rem,2.8vw,2.6rem);letter-spacing:-.01em;color:#3a3a3a}
@@ -387,7 +359,7 @@
 
     .topo__in{min-height:80px}
 
-    .elementos__grade,.cartoes{grid-template-columns:repeat(2,1fr)}
+    .cartoes{grid-template-columns:repeat(2,1fr)}
 
     .card{flex-basis:calc((100% - 1.6rem) / 2)}
 
@@ -395,7 +367,7 @@
 
   @media (max-width:760px){
 
-    .elementos__grade,.duplo,.metade{grid-template-columns:1fr}
+    .duplo,.metade{grid-template-columns:1fr}
 
     .metade.inv .metade__img{order:0}
 
@@ -425,6 +397,7 @@
 
 </style>
 
+<link rel="stylesheet" href="assets/elementos/elementos.css">
 </head>
 
 <body>
@@ -703,86 +676,63 @@
 
   </section>
 
-  <!-- 1.5 · 4 cards com os elementos em vídeo (fundo branco) -->
+  <!-- 1.5 · um vídeo por vez na rolagem, legenda ao lado (assets/elementos) -->
 
-  <section class="elementos" id="elementos" aria-label="A arte do cuidado">
+  <section class="ap" id="elementos" aria-label="A beleza em movimento">
 
-    <div class="elementos__topo">
-
+    <div class="ap__topo">
       <span class="caps">Assinatura Belle</span>
-
-      <h2 class="titulo">A beleza em movimento</h2>
-
-      <p class="elementos__sub">Preparo, pigmento, ritual e acabamento pensados em cada detalhe.</p>
-
+      <h2 class="ap__titulo">A beleza em movimento. <em>Preparo, pigmento, ritual e acabamento em cada detalhe.</em></h2>
     </div>
 
-    <div class="elementos__grade">
-
-      <article class="elem-card">
-
-        <div class="elem-card__topo"><span>Preparo &amp; Brilho</span></div>
-
-        <div class="elem-card__midia">
-
-          <video data-src="assets/videos/unha-girando.mp4?v=2" style="--escala:1.14;--dy:1%" autoplay loop muted playsinline preload="none" aria-label="Unha rosada com acabamento espelhado girando"></video>
-
-        </div>
-
-        <h3>Brilho Espelhado</h3>
-
-        <p>Superfície uniforme e luminosa que realça a curvatura natural da unha.</p>
-
-      </article>
-
-      <article class="elem-card">
-
-        <div class="elem-card__topo"><span>Cor &amp; Textura</span></div>
-
-        <div class="elem-card__midia">
-
-          <video data-src="assets/videos/esmalte-derramando.mp4?v=2" style="--escala:1.03;--dy:-2%" autoplay loop muted playsinline preload="none" aria-label="Frasco derramando esmalte rosado fluido"></video>
-
-        </div>
-
-        <h3>Fluidez &amp; Pigmento</h3>
-
-        <p>Esmaltes de cobertura intensa e traço macio, aplicados sem marcas.</p>
-
-      </article>
-
-      <article class="elem-card">
-
-        <div class="elem-card__topo"><span>Experiência</span></div>
-
-        <div class="elem-card__midia">
-
-          <video data-src="assets/videos/esmalte-taca.mp4?v=2" style="--escala:1.05;--dx:-2%;--dy:1%" autoplay loop muted playsinline preload="none" aria-label="Esmalte rosado sendo servido em uma taça de cristal"></video>
-
-        </div>
-
-        <h3>Ritual sem Pressa</h3>
-
-        <p>Um momento reservado só para você, com hora marcada e cuidado atento.</p>
-
-      </article>
-
-      <article class="elem-card">
-
-        <div class="elem-card__topo"><span>Alongamento</span></div>
-
-        <div class="elem-card__midia">
-
-          <video data-src="assets/videos/esmalte-espiral.mp4?v=2" style="--escala:1.0" autoplay loop muted playsinline preload="none" aria-label="Frasco de esmalte envolvido por uma espiral rosada"></video>
-
-        </div>
-
-        <h3>Forma &amp; Escultura</h3>
-
-        <p>Acabamento leve, resistente e desenhado na medida do seu estilo.</p>
-
-      </article>
-
+    <div class="ap__rolo" style="--n:4">
+      <div class="ap__palco">
+        <article class="ap__item" data-intro="zoom" aria-hidden="true">
+          <div class="ap__v">
+            <video data-src="assets/videos/unha-girando.mp4?v=2" poster="assets/elementos/poster-unha-girando.jpg" style="--escala:1.14;--dy:1%" loop muted playsinline preload="none" aria-label="Unha rosada com acabamento espelhado girando"></video>
+          </div>
+          <div class="ap__leg">
+            <span class="ap__eyebrow">Preparo &amp; Brilho</span>
+            <h3>Brilho espelhado.</h3>
+            <p>Superfície uniforme e luminosa que realça a curvatura natural da unha.</p>
+            <ul class="ap__frases"><li>Cutícula preparada com cuidado</li><li>Base nivelada, sem ondas</li><li>Brilho que reflete a luz</li></ul>
+          </div>
+        </article>
+        <article class="ap__item inv" data-intro="cortina" aria-hidden="true">
+          <div class="ap__v">
+            <video data-src="assets/videos/esmalte-derramando.mp4?v=2" poster="assets/elementos/poster-esmalte-derramando.jpg" style="--escala:1.03;--dy:-2%" loop muted playsinline preload="none" aria-label="Frasco derramando esmalte rosado fluido"></video>
+          </div>
+          <div class="ap__leg">
+            <span class="ap__eyebrow">Cor &amp; Textura</span>
+            <h3>Fluidez e pigmento.</h3>
+            <p>Esmaltes de cobertura intensa e traço macio, aplicados sem marcas.</p>
+            <ul class="ap__frases"><li>Pigmento de alta cobertura</li><li>Traço macio, sem marcas</li><li>A cor do frasco, fiel na unha</li></ul>
+          </div>
+        </article>
+        <article class="ap__item" data-intro="circulo" aria-hidden="true">
+          <div class="ap__v">
+            <video data-src="assets/videos/esmalte-taca.mp4?v=2" poster="assets/elementos/poster-esmalte-taca.jpg" style="--escala:1.05;--dx:-2%;--dy:1%" loop muted playsinline preload="none" aria-label="Esmalte rosado sendo servido em uma taça de cristal"></video>
+          </div>
+          <div class="ap__leg">
+            <span class="ap__eyebrow">Experiência</span>
+            <h3>Ritual sem pressa.</h3>
+            <p>Um momento reservado só para você, com hora marcada e cuidado atento.</p>
+            <ul class="ap__frases"><li>Hora marcada, só sua</li><li>Um brinde ao seu momento</li><li>Cuidado atento do início ao fim</li></ul>
+          </div>
+        </article>
+        <article class="ap__item inv" data-intro="giro" aria-hidden="true">
+          <div class="ap__v">
+            <video data-src="assets/videos/esmalte-espiral.mp4?v=2" poster="assets/elementos/poster-esmalte-espiral.jpg" style="--escala:1.0" loop muted playsinline preload="none" aria-label="Frasco de esmalte envolvido por uma espiral rosada"></video>
+          </div>
+          <div class="ap__leg">
+            <span class="ap__eyebrow">Alongamento</span>
+            <h3>Forma e escultura.</h3>
+            <p>Acabamento leve, resistente e desenhado na medida do seu estilo.</p>
+            <ul class="ap__frases"><li>Formato desenhado para você</li><li>Leve no dia a dia</li><li>Resistente e delicado</li></ul>
+          </div>
+        </article>
+        <div class="ap__prog"><button class="ap__tick" type="button" aria-label="Ir para Brilho espelhado."><i></i></button><button class="ap__tick" type="button" aria-label="Ir para Fluidez e pigmento."><i></i></button><button class="ap__tick" type="button" aria-label="Ir para Ritual sem pressa."><i></i></button><button class="ap__tick" type="button" aria-label="Ir para Forma e escultura."><i></i></button></div>
+      </div>
     </div>
 
   </section>
@@ -1117,7 +1067,6 @@
 
   /* newsletter de demonstração */
 
-  [].forEach.call(document.querySelectorAll('.elem-card__midia video'), function(v){ v.muted = true; v.play().catch(function(){}); });
 
   document.getElementById('form').addEventListener('submit', function(e){
 
@@ -1151,6 +1100,7 @@
 
 <script type="module" src="assets/hero3d/hero3d.js?v=47"></script>
 
+<script src="assets/elementos/elementos.js" defer></script>
 </body>
 
 </html>

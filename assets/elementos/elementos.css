@@ -1,0 +1,93 @@
+/* Seção "A beleza em movimento": um vídeo por vez na rolagem, legenda ao lado,
+   lados alternados e uma entrada diferente para cada item */
+
+.ap{--ap-topo:106px;background:#fff;padding-top:clamp(3.6rem,7vw,6rem)}
+@media (max-width:1100px){.ap{--ap-topo:80px}}
+
+.ap__topo{padding:0 var(--lado);max-width:1240px;margin:0 auto}
+.ap__topo .caps{color:var(--vinho);display:block;margin-bottom:.55rem}
+.ap__titulo{font-family:var(--serif);font-weight:500;font-size:clamp(2.1rem,4.4vw,3.4rem);line-height:1.04;letter-spacing:-.01em;color:#1d1d1f;max-width:22ch}
+.ap__titulo em{font-style:italic;color:#8a8a8e;font-weight:400}
+
+/* trecho de rolagem: cada item ocupa ~85% de uma tela */
+.ap__rolo{position:relative;height:calc(var(--n,4) * 85svh + 100svh)}
+.ap__palco{position:sticky;top:var(--ap-topo);height:calc(100svh - var(--ap-topo));max-width:1240px;margin:0 auto;padding:0 var(--lado);display:grid}
+
+/* itens empilhados; cada um é uma linha vídeo + legenda */
+.ap__item{
+  grid-area:1/1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:clamp(2rem,5vw,5rem);
+  pointer-events:none;
+}
+.ap__item.on{pointer-events:auto}
+.ap__item.inv{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.ap__item.inv .ap__v{order:2}
+.ap__item.inv .ap__leg{order:1;text-align:right;justify-self:end}
+.ap__item.inv .ap__leg p{margin-left:auto}
+.ap__item.inv .ap__frases{justify-items:end}
+.ap__item.inv .ap__frases li{padding-left:0;padding-right:1.4rem}
+.ap__item.inv .ap__frases li::before{left:auto;right:0;transform-origin:right}
+
+/* vídeo */
+.ap__v{position:relative;aspect-ratio:1/1;width:min(100%,calc(100svh - var(--ap-topo) - 3rem));justify-self:center}
+.ap__v video{width:100%;height:100%;object-fit:contain;display:block;background:#fff;mix-blend-mode:multiply;transform:translate(var(--dx,0%),var(--dy,0%)) scale(var(--escala,1))}
+
+/* legenda */
+.ap__leg > *{opacity:0}
+.ap__eyebrow{display:block;font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--vinho);margin-bottom:.6rem;--d:.08s}
+.ap__leg h3{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,3.6vw,3.1rem);line-height:1.05;letter-spacing:-.01em;color:#1d1d1f;--d:.16s}
+.ap__leg p{margin-top:1rem;max-width:30ch;font-family:var(--sans);font-size:clamp(14px,1.1vw,16px);line-height:1.6;color:#55555a;--d:.26s}
+.ap__frases{list-style:none;margin:1.6rem 0 0;padding:0;display:grid;gap:.55rem;--d:.36s}
+.ap__frases li{position:relative;padding-left:1.4rem;font-family:var(--sans);font-size:13.5px;font-weight:500;color:#b4b0ad;transition:color .45s ease}
+.ap__frases li::before{content:"";position:absolute;left:0;top:50%;width:.7rem;height:1px;background:currentColor;transform-origin:left;transform:scaleX(.5);transition:transform .45s ease}
+.ap__frases li.on{color:#1d1d1f}
+.ap__frases li.on::before{transform:scaleX(1);background:var(--vinho)}
+
+/* saída: comum a todos, rápida e discreta */
+.ap__v,.ap__leg > *{transition:opacity .4s ease,transform .5s ease,clip-path .5s ease,filter .4s ease}
+
+/* entrada (estado .on): cada intro parte de um ponto diferente e chega aqui */
+.ap__palco .ap__item.on .ap__v{opacity:1;transform:none;clip-path:inset(0 0 0 0 round 0);filter:none}
+.ap__palco .ap__item.on .ap__leg > *{opacity:1;transform:none;filter:none;clip-path:inset(-10% -10% -10% -10%);
+  transition:opacity .8s ease var(--d,0s),transform 1s cubic-bezier(.16,.84,.24,1) var(--d,0s),filter .8s ease var(--d,0s),clip-path 1s cubic-bezier(.16,.84,.24,1) var(--d,0s)}
+.ap__palco .ap__item.on .ap__v{transition:opacity .9s ease .05s,transform 1.2s cubic-bezier(.16,.84,.24,1) .05s,clip-path 1.2s cubic-bezier(.7,0,.2,1) .05s,filter 1s ease .05s}
+
+/* 1 · zoom: o vídeo surge do desfoque crescendo; texto sobe */
+.ap__item[data-intro="zoom"] .ap__v{opacity:0;transform:scale(.82);filter:blur(14px)}
+.ap__item[data-intro="zoom"] .ap__leg > *{transform:translateY(26px)}
+
+/* 2 · cortina: o vídeo se revela num corte lateral; texto entra pelo lado */
+.ap__item[data-intro="cortina"] .ap__v{opacity:1;clip-path:inset(0 0 0 100%)}
+.ap__item[data-intro="cortina"] .ap__leg > *{transform:translateX(-40px)}
+
+/* 3 · círculo: o vídeo abre como uma íris; texto aparece do desfoque */
+.ap__item[data-intro="circulo"] .ap__v{opacity:1;clip-path:circle(0% at 50% 50%)}
+.ap__item[data-intro="circulo"].on .ap__v{clip-path:circle(75% at 50% 50%)}
+.ap__item[data-intro="circulo"] .ap__leg > *{filter:blur(10px);transform:scale(.97)}
+
+/* 4 · giro: o vídeo sobe girando; cada linha do texto é revelada por baixo */
+.ap__item[data-intro="giro"] .ap__v{opacity:0;transform:translateY(16%) rotate(-10deg) scale(.9)}
+.ap__item[data-intro="giro"] .ap__leg > *{opacity:1;transform:translateY(100%);clip-path:inset(0 0 100% 0)}
+
+/* marcadores laterais */
+.ap__prog{position:absolute;right:calc(var(--lado) * .4);top:50%;transform:translateY(-50%);display:grid;gap:10px;z-index:2}
+.ap__tick{width:3px;height:26px;border:0;padding:0;border-radius:3px;background:#e4e0dc;cursor:pointer;position:relative;overflow:hidden}
+.ap__tick i{position:absolute;inset:0;background:var(--vinho);transform-origin:top;transform:scaleY(var(--f,0))}
+
+@media (max-width:860px){
+  .ap__item,.ap__item.inv{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:1rem}
+  .ap__item .ap__v,.ap__item.inv .ap__v{order:0;width:min(100%,calc(100svh - var(--ap-topo) - 17rem))}
+  .ap__item .ap__leg,.ap__item.inv .ap__leg{order:1;text-align:center;justify-self:center}
+  .ap__leg p,.ap__item.inv .ap__leg p{margin-left:auto;margin-right:auto}
+  .ap__frases,.ap__item.inv .ap__frases{justify-items:center}
+  .ap__frases li,.ap__item.inv .ap__frases li{padding:0}
+  .ap__frases li::before{display:none}
+  .ap__prog{right:6px}
+  /* cortina no celular abre de baixo para cima e o texto sobe */
+  .ap__item[data-intro="cortina"] .ap__v{clip-path:inset(100% 0 0 0)}
+  .ap__item[data-intro="cortina"] .ap__leg > *{transform:translateY(26px)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .ap__item .ap__v,.ap__item .ap__leg > *{transform:none !important;filter:none !important;clip-path:none !important;opacity:0;transition:opacity .25s linear !important}
+  .ap__item.on .ap__v,.ap__item.on .ap__leg > *{opacity:1}
+}

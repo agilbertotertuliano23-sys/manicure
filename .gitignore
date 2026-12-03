@@ -19,6 +19,7 @@ __pycache__/
 /assets/*
 !/assets/3d/
 !/assets/francesinha-rosa/
+!/assets/elementos/
 !/assets/hero3d/
 !/assets/modelos/
 !/assets/modelos-gabarito/
